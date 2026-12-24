@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://c4hfer4hxk4j" path="res://scenes/player/player.tscn" id="3_3tlib"]
 [ext_resource type="PackedScene" uid="uid://byd46tn2ky7un" path="res://scenes/kill_zone/kill_zone.tscn" id="4_ncu3c"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ncu3c"]
+
 [node name="LevelBase" type="Node" unique_id=496963480]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1035989966]
@@ -20,3 +22,19 @@ position = Vector2(0, 703)
 
 [node name="Player" parent="." unique_id=260903218 instance=ExtResource("3_3tlib")]
 position = Vector2(243, 214)
+
+[node name="TestHit" type="Area2D" parent="." unique_id=1966174364]
+position = Vector2(332, 404)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestHit" unique_id=161368902]
+shape = SubResource("RectangleShape2D_ncu3c")
+
+[node name="TestHit2" type="Area2D" parent="." unique_id=1755385963]
+position = Vector2(227, 459)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestHit2" unique_id=1559686377]
+shape = SubResource("RectangleShape2D_ncu3c")

@@ -69,9 +69,9 @@ jump={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 87,
+"physical_keycode": 32,
 "key_label": 0,
-"unicode": 119,
+"unicode": 32,
 "location": 0,
 "echo": false,
 "script": null
@@ -191,6 +191,8 @@ joypads/ignore_joypad_on_unfocused_application=true
 
 2d_physics/layer_1="platform"
 2d_physics/layer_2="player_body"
+2d_physics/layer_3="player_hit"
+2d_physics/layer_4="enemy_hit"
 
 [physics]
 
