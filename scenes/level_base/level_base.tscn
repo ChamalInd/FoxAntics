@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://brveionrv2dh1"]
+
+[ext_resource type="PackedScene" uid="uid://bdyxgbhgd36hc" path="res://scenes/game_hud/game_hud.tscn" id="1_myc1q"]
+
+[node name="LevelBase" type="Node" unique_id=496963480]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1035989966]
+
+[node name="GameHud" parent="CanvasLayer" unique_id=2041672940 instance=ExtResource("1_myc1q")]
