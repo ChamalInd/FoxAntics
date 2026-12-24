@@ -216,6 +216,9 @@ states/hurt/position = Vector2(515.5, 272)
 transitions = ["Air", "Ground", SubResource("AnimationNodeStateMachineTransition_kvlxm"), "Ground", "Air", SubResource("AnimationNodeStateMachineTransition_uf5tr"), "Start", "Air", SubResource("AnimationNodeStateMachineTransition_p47bc"), "Air", "hurt", SubResource("AnimationNodeStateMachineTransition_h17s1"), "Ground", "hurt", SubResource("AnimationNodeStateMachineTransition_je7p5"), "hurt", "Ground", SubResource("AnimationNodeStateMachineTransition_fm80t")]
 graph_offset = Vector2(-22, 24)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_75vfm"]
+size = Vector2(8, 2)
+
 [node name="Player" type="CharacterBody2D" unique_id=260903218]
 collision_layer = 2
 script = ExtResource("1_gmlin")
@@ -266,6 +269,15 @@ anim_player = NodePath("../AnimationPlayer")
 wait_time = 0.5
 one_shot = true
 
+[node name="StompArea" type="Area2D" parent="." unique_id=790551499]
+position = Vector2(0, 14)
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompArea" unique_id=1247631131]
+shape = SubResource("RectangleShape2D_75vfm")
+
 [connection signal="area_entered" from="HitArea" to="." method="_on_hit_area_entered"]
 [connection signal="area_exited" from="HitArea" to="." method="_on_hit_area_area_exited"]
 [connection signal="timeout" from="HurtTimer" to="." method="_on_hurt_timer_timeout"]
+[connection signal="area_entered" from="StompArea" to="." method="_on_stomp_area_entered"]

@@ -16,6 +16,7 @@ extends CharacterBody2D
 const GRAVITY: float = 690.0
 const RUN_SPEED: float = 100.0
 const JUMP_SPEED: float = -280.0
+const STOMP_SPEED: float = -200.0
 const FLASH_COUNT: int = 6
 const FLASH_DURATION: float = 0.2
 const HURT_VELOCITY: Vector2 = Vector2(0.0, -170.0)
@@ -127,6 +128,9 @@ func apply_hit() -> void:
 	apply_hurt_jump()
 	go_invincible()
 
+func apply_stomp() -> void:
+	velocity.y = STOMP_SPEED
+
 
 func _on_hit_area_entered(area: Area2D) -> void:
 	apply_hit.call_deferred()
@@ -139,3 +143,11 @@ func _on_hit_area_area_exited(area: Area2D) -> void:
 
 func _on_hurt_timer_timeout() -> void:
 	is_hurt = false
+
+
+func _on_stomp_area_entered(area: Area2D) -> void:
+	if velocity.y < 0.0 or is_hurt: return
+	
+	if area is StompBox and not area.is_hit:
+		apply_stomp.call_deferred()
+		area.trigger()
