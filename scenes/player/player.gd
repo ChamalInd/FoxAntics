@@ -15,6 +15,7 @@ extends CharacterBody2D
 
 const GRAVITY: float = 690.0
 const RUN_SPEED: float = 100.0
+const MAX_FALL_SPEED: float = 300.0
 const JUMP_SPEED: float = -280.0
 const STOMP_SPEED: float = -200.0
 const FLASH_COUNT: int = 6
@@ -78,6 +79,8 @@ func handle_movement() -> void:
 		velocity.y = JUMP_SPEED
 		is_jumped = false
 	
+	velocity.y = minf(velocity.y, MAX_FALL_SPEED)
+	
 
 func check_on_floor() -> void:
 	if !was_on_floor and is_on_floor():
@@ -131,6 +134,9 @@ func apply_hit() -> void:
 func apply_stomp() -> void:
 	velocity.y = STOMP_SPEED
 
+func apply_trampoline(bounce_velocity: Vector2) -> void:
+	velocity = bounce_velocity
+
 
 func _on_hit_area_entered(area: Area2D) -> void:
 	apply_hit.call_deferred()
@@ -151,3 +157,7 @@ func _on_stomp_area_entered(area: Area2D) -> void:
 	if area is StompBox and not area.is_hit:
 		apply_stomp.call_deferred()
 		area.trigger()
+	
+	if area is Trampoline and not area.bouncing:
+		apply_trampoline.call_deferred(area.bounce_velocity)
+		area.bounce()

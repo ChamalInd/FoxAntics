@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c4hfer4hxk4j" path="res://scenes/player/player.tscn" id="3_3tlib"]
 [ext_resource type="PackedScene" uid="uid://byd46tn2ky7un" path="res://scenes/kill_zone/kill_zone.tscn" id="4_ncu3c"]
 [ext_resource type="PackedScene" uid="uid://cfedq0rutov2f" path="res://scenes/stomp_box/stomp_box.tscn" id="5_kr674"]
+[ext_resource type="PackedScene" uid="uid://cqye2trc822t6" path="res://scenes/trampoline/trampoline.tscn" id="6_tn631"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_75vfm"]
 
@@ -18,7 +19,7 @@ radius = 6.0
 [node name="GameHud" parent="CanvasLayer" unique_id=2041672940 instance=ExtResource("1_myc1q")]
 
 [node name="TileMap" type="TileMapLayer" parent="." unique_id=460249352]
-tile_map_data = PackedByteArray("AAAOAB0AAAABAAAAAAAPAB0AAAACAAAAAAAQAB0AAAACAAAAAAARAB0AAAACAAAAAAASAB0AAAACAAAAAAATAB0AAAADAAAAAAAYABwAAAADAAcAAAAYABsAAAADAAEAAAAXABwAAAACAAcAAAAXABsAAAACAAEAAAAWABwAAAABAAcAAAAWABsAAAABAAEAAAAdABoAAAADAAcAAAAdABkAAAADAAEAAAAcABoAAAACAAcAAAAcABkAAAACAAEAAAAbABoAAAACAAcAAAAbABkAAAACAAEAAAAaABoAAAABAAcAAAAaABkAAAABAAEAAAAMABoAAAACAAAAAAANABoAAAACAAAAAAAOABoAAAADAAAAAAAQABcAAAACAAAAAAARABcAAAACAAAAAAASABcAAAACAAAAAAATABcAAAADAAAAAAAPABcAAAABAAAAAAALABoAAAABAAAAAAAMABUAAAABAAQAAQAQABUAAAADAAQAAQASABoAAAABAAAAAAATABoAAAACAAAAAAAUABoAAAADAAAAAAANABUAAAACAAQAAQAOABUAAAACAAQAAQAPABUAAAACAAQAAQA=")
+tile_map_data = PackedByteArray("AAAOAB0AAAABAAAAAAAPAB0AAAACAAAAAAAQAB0AAAACAAAAAAARAB0AAAACAAAAAAASAB0AAAACAAAAAAATAB0AAAADAAAAAAAYABwAAAADAAcAAAAYABsAAAADAAEAAAAXABwAAAACAAcAAAAXABsAAAACAAEAAAAWABwAAAABAAcAAAAWABsAAAABAAEAAAAdABoAAAADAAcAAAAdABkAAAADAAEAAAAcABoAAAACAAcAAAAcABkAAAACAAEAAAAbABoAAAACAAcAAAAbABkAAAACAAEAAAAaABoAAAABAAcAAAAaABkAAAABAAEAAAAMABoAAAACAAAAAAANABoAAAACAAAAAAAOABoAAAADAAAAAAAQABcAAAACAAAAAAARABcAAAACAAAAAAASABcAAAACAAAAAAATABcAAAADAAAAAAAPABcAAAABAAAAAAALABoAAAABAAAAAAAQABUAAAADAAQAAQASABoAAAABAAAAAAATABoAAAACAAAAAAAUABoAAAADAAAAAAAOABUAAAACAAQAAQAPABUAAAACAAQAAQANABUAAAABAAQAAQA=")
 tile_set = ExtResource("2_u6jkd")
 
 [node name="KillZone" parent="." unique_id=2080114528 instance=ExtResource("4_ncu3c")]
@@ -27,22 +28,27 @@ position = Vector2(0, 703)
 [node name="Player" parent="." unique_id=260903218 instance=ExtResource("3_3tlib")]
 position = Vector2(243, 214)
 
-[node name="TestHit" type="Area2D" parent="." unique_id=1966174364]
+[node name="TestNodes" type="Node" parent="." unique_id=1359604230]
+
+[node name="TestHit" type="Area2D" parent="TestNodes" unique_id=1966174364]
 position = Vector2(332, 404)
 collision_layer = 8
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TestHit" unique_id=161368902]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestNodes/TestHit" unique_id=161368902]
 shape = SubResource("CircleShape2D_75vfm")
 
-[node name="TestHit2" type="Area2D" parent="." unique_id=1755385963]
+[node name="TestHit2" type="Area2D" parent="TestNodes" unique_id=1755385963]
 position = Vector2(315, 514)
 collision_layer = 8
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TestHit2" unique_id=1559686377]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestNodes/TestHit2" unique_id=1559686377]
 position = Vector2(1, 4)
 shape = SubResource("CircleShape2D_0owmy")
 
-[node name="StompBox" parent="." unique_id=2077990518 instance=ExtResource("5_kr674")]
+[node name="StompBox" parent="TestNodes" unique_id=2077990518 instance=ExtResource("5_kr674")]
 position = Vector2(316, 510)
+
+[node name="Trampoline" parent="TestNodes" unique_id=1857979081 instance=ExtResource("6_tn631")]
+position = Vector2(224, 454)
