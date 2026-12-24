@@ -4,6 +4,12 @@ extends CharacterBody2D
 @onready var jump_effect: AudioStreamPlayer2D = $JumpEffect
 @onready var landing_sound: AudioStreamPlayer2D = $LandingSound
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var camera_2d: Camera2D = $Camera2D
+
+@export var camera_left: int = -10000000
+@export var camera_top: int = -10000000
+@export var camera_right: int = 10000000
+@export var camera_bottom: int = 10000000
 
 const GRAVITY: float = 690.0
 const RUN_SPEED: float = 100.0
@@ -17,6 +23,15 @@ var start_position: Vector2
 
 func _ready() -> void:
 	start_position = position
+	set_camera_limits()
+	
+
+func set_camera_limits() -> void:
+	camera_2d.limit_left = camera_left
+	camera_2d.limit_top = camera_top
+	camera_2d.limit_right = camera_right
+	camera_2d.limit_bottom = camera_bottom
+	
 
 func _physics_process(delta: float) -> void:
 	velocity.y += GRAVITY * delta

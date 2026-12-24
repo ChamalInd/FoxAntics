@@ -8,18 +8,20 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
 radius = 8.0
-height = 20.0
+height = 16.0
 
 [node name="Player" type="CharacterBody2D" unique_id=260903218]
 collision_layer = 2
 script = ExtResource("1_gmlin")
+camera_left = 34
+camera_bottom = 648
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=912358544]
 texture = ExtResource("1_8afob")
 hframes = 19
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=583576032]
-position = Vector2(-1, 6)
+position = Vector2(0, 8)
 shape = SubResource("CapsuleShape2D_x7p2l")
 
 [node name="Camera2D" parent="." unique_id=1639563408 instance=ExtResource("2_dovo2")]
