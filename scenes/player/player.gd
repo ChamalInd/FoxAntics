@@ -153,6 +153,7 @@ func _on_hurt_timer_timeout() -> void:
 
 func _on_stomp_area_entered(area: Area2D) -> void:
 	if velocity.y < 0.0 or is_hurt: return
+	print("ok")
 	
 	if area is StompBox and not area.is_hit:
 		apply_stomp.call_deferred()

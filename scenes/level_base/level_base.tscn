@@ -24,8 +24,11 @@ position = Vector2(349, 385)
 
 [node name="Enemies" type="Node" parent="." unique_id=2120142798]
 
-[node name="Snail" parent="Enemies" unique_id=1839174572 instance=ExtResource("5_kr674")]
-position = Vector2(475, 306)
+[node name="Snail" parent="Enemies" unique_id=2130786702 instance=ExtResource("5_kr674")]
+position = Vector2(504, 430)
 
-[node name="Snail2" parent="Enemies" unique_id=71339379 instance=ExtResource("5_kr674")]
-position = Vector2(475, 437)
+[node name="Snail3" parent="Enemies" unique_id=437392076 instance=ExtResource("5_kr674")]
+position = Vector2(416, 464)
+
+[node name="Snail2" parent="Enemies" unique_id=122013198 instance=ExtResource("5_kr674")]
+position = Vector2(468, 337)
