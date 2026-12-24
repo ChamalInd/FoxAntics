@@ -12,6 +12,12 @@ const JUMP_SPEED: float = -280.0
 var is_jumped: bool = false
 var was_on_floor: bool = true
 
+var start_position: Vector2
+
+
+func _ready() -> void:
+	start_position = position
+
 func _physics_process(delta: float) -> void:
 	velocity.y += GRAVITY * delta
 	handle_movement()
@@ -41,5 +47,10 @@ func check_on_floor() -> void:
 	
 	
 func flip_sprite() -> void:
-	if velocity.x == 0: return
+	if is_zero_approx(velocity.x): return
 	sprite_2d.flip_h = velocity.x < 0
+	
+
+func fell_off() -> void:
+	position = start_position
+	set_position.call_deferred(start_position)
