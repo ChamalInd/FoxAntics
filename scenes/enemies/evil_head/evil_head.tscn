@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://c1s1tbfvvl2f2"]
+
+[ext_resource type="Texture2D" uid="uid://qf0hme7ayglt" path="res://assets/images/head/Blink (54x52).png" id="1_qbw6x"]
+[ext_resource type="Script" uid="uid://bbe2unudln6qj" path="res://classes/path_mover.gd" id="1_vjxvv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjxvv"]
+atlas = ExtResource("1_qbw6x")
+region = Rect2(0, 0, 54, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1l3qu"]
+atlas = ExtResource("1_qbw6x")
+region = Rect2(54, 0, 54, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0mh2i"]
+atlas = ExtResource("1_qbw6x")
+region = Rect2(108, 0, 54, 52)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xtwby"]
+atlas = ExtResource("1_qbw6x")
+region = Rect2(162, 0, 54, 52)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1kcn4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vjxvv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1l3qu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0mh2i")
+}, {
+"duration": 8.0,
+"texture": SubResource("AtlasTexture_xtwby")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qvxql"]
+size = Vector2(27, 27)
+
+[node name="EvilHead" type="PathFollow2D" unique_id=107187768]
+rotates = false
+script = ExtResource("1_vjxvv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1570783057]
+sprite_frames = SubResource("SpriteFrames_1kcn4")
+autoplay = "default"
+frame_progress = 0.1832361
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1629217819]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1846996233]
+position = Vector2(0.5, 0.5)
+shape = SubResource("RectangleShape2D_qvxql")
