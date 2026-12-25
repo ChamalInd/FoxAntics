@@ -5,7 +5,7 @@ extends CharacterBody2D
 @onready var hurt_sound: AudioStreamPlayer2D = $HurtSound
 @onready var landing_sound: AudioStreamPlayer2D = $LandingSound
 @onready var sprite_2d: Sprite2D = $Sprite2D
-@onready var camera_2d: Camera2D = $Camera2D
+@onready var camera_2d: PlayerCam = $Camera2D
 @onready var hurt_timer: Timer = $HurtTimer
 
 @export var camera_left: int = -10000000
@@ -138,6 +138,7 @@ func invincible_finished() -> void:
 func apply_hurt_jump() -> void:
 	if is_hurt: return
 	is_hurt = true
+	camera_2d.hit()
 	velocity = HURT_VELOCITY
 	hurt_sound.play()
 	hurt_timer.start()
