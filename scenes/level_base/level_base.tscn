@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://byd46tn2ky7un" path="res://scenes/kill_zone/kill_zone.tscn" id="4_ncu3c"]
 [ext_resource type="PackedScene" uid="uid://c1s1tbfvvl2f2" path="res://scenes/enemies/evil_head/evil_head.tscn" id="7_48c0a"]
 [ext_resource type="PackedScene" uid="uid://b2q03a1a1gaam" path="res://scenes/object_maker/object_maker.tscn" id="7_p2h7h"]
+[ext_resource type="PackedScene" uid="uid://iq630r5hjgp3" path="res://scenes/moving_platform/moving_platform.tscn" id="8_48c0a"]
 
 [sub_resource type="Curve2D" id="Curve2D_cr6la"]
 _data = {
@@ -17,6 +18,12 @@ point_count = 5
 [sub_resource type="Curve2D" id="Curve2D_p2h7h"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 180, 300, 0, 0, 0, 0, 180, 200)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_tqhx5"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 300, 250, 0, 0, 0, 0, 300, 150)
 }
 point_count = 2
 
@@ -57,4 +64,12 @@ curve = SubResource("Curve2D_p2h7h")
 
 [node name="EvilHead" parent="Paths/Path2D2" unique_id=1937052747 instance=ExtResource("7_48c0a")]
 position = Vector2(180, 300)
+loop = false
 ping_pong = true
+
+[node name="Path2D3" type="Path2D" parent="Paths" unique_id=1800194827]
+curve = SubResource("Curve2D_tqhx5")
+
+[node name="MovingPlatform" parent="Paths/Path2D3" unique_id=875129501 instance=ExtResource("8_48c0a")]
+position = Vector2(300, 250)
+loop = false
