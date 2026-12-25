@@ -52,6 +52,7 @@ func align_rays() -> void:
 
 
 func change_state(new_state: PigState) -> void:
+	if hit: return
 	pig_state = new_state
 	match pig_state:
 		PigState.WALK:

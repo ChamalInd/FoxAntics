@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bk16r4sjnqvgj" path="res://scenes/enemies/enemy_base/enemy_base.gd" id="1_2fyc8"]
 [ext_resource type="PackedScene" uid="uid://cfedq0rutov2f" path="res://scenes/stomp_box/stomp_box.tscn" id="1_2hqhx"]
+[ext_resource type="PackedScene" uid="uid://dqtieift6vkhn" path="res://scenes/explosion/explosion.tscn" id="3_iae1c"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2fyc8"]
 animations = [{
@@ -30,6 +31,7 @@ target_position = Vector2(0, 12)
 
 [node name="StompBox" parent="." unique_id=2077990518 instance=ExtResource("1_2hqhx")]
 position = Vector2(0, -5)
+explosion_scene = ExtResource("3_iae1c")
 
 [node name="HitArea" type="Area2D" parent="." unique_id=1926321278]
 collision_layer = 8

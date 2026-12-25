@@ -4,6 +4,10 @@
 [ext_resource type="SpriteFrames" uid="uid://cy4jnctdi033i" path="res://resources/chicken_frames.tres" id="2_bt84b"]
 [ext_resource type="Script" uid="uid://0xqro66ehutv" path="res://scenes/enemies/chicken/chicken.gd" id="2_gaxnw"]
 
+[sub_resource type="Curve" id="Curve_gaxnw"]
+_data = [Vector2(0, 0.63051474), 0.0, 0.0, 0, 0, Vector2(0.20168069, 0.07734811), -0.017228963, -0.017228963, 0, 0, Vector2(0.82689077, 0.10313082), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 4
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_amik4"]
 radius = 6.0
 height = 12.0
@@ -14,8 +18,10 @@ radius = 6.0
 [node name="Chicken" unique_id=2130786702 instance=ExtResource("1_vurge")]
 script = ExtResource("2_gaxnw")
 jump_force = -250.0
+jump_lifetime = 3.0
 walk_duration = 1.5
-speed = 40.0
+gravity_curve = SubResource("Curve_gaxnw")
+speed = 15.0
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1239324984]
 position = Vector2(0, -2)

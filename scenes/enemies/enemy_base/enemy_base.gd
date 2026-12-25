@@ -13,6 +13,7 @@ extends CharacterBody2D
 
 
 var direction: int = -1
+var hit: bool = false
 
 
 func _physics_process(delta: float) -> void:
@@ -30,9 +31,11 @@ func _update_behaviour(_delta: float) -> void:
 	
 
 func on_stompped() -> void:
-	animated_sprite_2d.play("hit")
+	if hit: return
 	set_physics_process.call_deferred(false)
 	hit_area.set_monitorable.call_deferred(false)
+	animated_sprite_2d.play("hit")
+	hit = true
 	
 
 func flip_sprite() -> void:
