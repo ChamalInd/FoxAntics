@@ -3,6 +3,8 @@ extends Area2D
 
 @onready var sound: AudioStreamPlayer2D = $Sound
 
+@export var points: int = 20
+
 const GROUP_NAME: String = "coin"
 
 
@@ -15,6 +17,7 @@ func _on_body_entered(body: Node2D) -> void:
 	hide()
 	sound.play()
 	SignalHub.emit_coin_collected()
+	SignalHub.emit_scored(points)
 
 
 func _on_sound_finished() -> void:

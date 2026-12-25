@@ -61,3 +61,8 @@ stretch_mode = 4
 layout_mode = 2
 text = "00 / 00"
 label_settings = ExtResource("2_7upun")
+
+[node name="ScoreLabel" type="Label" parent="ColorRect/MarginContainer/HBoxContainer" unique_id=75386725]
+layout_mode = 2
+text = "0000"
+label_settings = ExtResource("2_7upun")

@@ -32,6 +32,7 @@ collision_mask = 2
 
 [node name="StompBox" parent="." index="5" unique_id=2077990518]
 position = Vector2(0, -8)
+points = 20
 
 [node name="HitArea" parent="." index="6" unique_id=1926321278]
 position = Vector2(0, -2)

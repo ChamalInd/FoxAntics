@@ -3,6 +3,7 @@ extends Node
 signal spawn_scene(position: Vector2, scene: PackedScene)
 signal spawn_bullet(start_pos: Vector2, scene: PackedScene, velocity: Vector2)
 signal coin_collected
+signal scored(points: int)
 
 
 func emit_spawn_scene(position: Vector2, scene: PackedScene) -> void:
@@ -15,3 +16,7 @@ func emit_spawn_bullet(start_pos: Vector2, scene: PackedScene, velocity: Vector2
 
 func emit_coin_collected() -> void:
 	coin_collected.emit()
+
+
+func emit_scored(points: int) -> void:
+	scored.emit(points)
