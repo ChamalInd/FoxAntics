@@ -4,10 +4,16 @@
 [ext_resource type="PackedScene" uid="uid://cfedq0rutov2f" path="res://scenes/stomp_box/stomp_box.tscn" id="1_2hqhx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2fyc8"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}]
 
 [node name="EnemyBase" type="CharacterBody2D" unique_id=2130786702]
 light_mask = 0
-collision_layer = 0
+collision_layer = 64
 script = ExtResource("1_2fyc8")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1239324984]

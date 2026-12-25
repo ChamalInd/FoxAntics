@@ -38,7 +38,7 @@ func flip_sprite() -> void:
 	animated_sprite_2d.flip_h = direction == 1
 	
 
-func flip_raycast() -> void:	
+func _flip_raycast() -> void:	
 	wall_ray.target_position.x *= -1
 	floor_ray.position.x *= -1
 	
@@ -46,7 +46,7 @@ func flip_raycast() -> void:
 func do_walk() -> void:
 	if not floor_ray.is_colliding() or wall_ray.is_colliding():
 		direction = -direction
-		flip_raycast()
+		_flip_raycast()
 		flip_sprite()
 	velocity.x = direction * speed
 
