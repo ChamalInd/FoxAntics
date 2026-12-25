@@ -6,6 +6,7 @@ signal coin_collected
 signal level_completed
 signal enemy_killed
 signal scored(points: int)
+signal died(lives: int)
 
 
 func emit_spawn_scene(position: Vector2, scene: PackedScene) -> void:
@@ -30,3 +31,7 @@ func emit_enemy_killed() -> void:
 
 func emit_scored(points: int) -> void:
 	scored.emit(points)
+
+
+func emit_died(lives: int) -> void:
+	died.emit(lives)

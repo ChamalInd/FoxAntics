@@ -11,7 +11,8 @@ extends CharacterBody2D
 @export var camera_left: int = -10000000
 @export var camera_top: int = -10000000
 @export var camera_right: int = 10000000
-@export var camera_bottom: int = 10000000
+@export var camera_bottom: int = 1000000
+@export var starting_lives: int = 2
 
 const GROUP_NAME: String = "player"
 
@@ -37,6 +38,7 @@ var when_hurt: bool:
 	get: return is_hurt
 
 
+var lives: int = 0
 var is_hurt: bool = false
 var is_jumped: bool = false
 var was_on_floor: bool = true
@@ -47,8 +49,11 @@ var damage_areas: Array[Area2D]
 
 
 func _ready() -> void:
+	lives = starting_lives
 	start_position = position
 	set_camera_limits()
+	await get_tree().process_frame
+	SignalHub.emit_died(lives)
 	
 	
 func _enter_tree() -> void:
@@ -86,6 +91,11 @@ func handle_movement() -> void:
 		is_jumped = false
 	
 	velocity.y = minf(velocity.y, MAX_FALL_SPEED)
+
+
+func reduce_lives() -> void:
+	lives -= 1
+	SignalHub.emit_died(lives)
 	
 
 func check_on_floor() -> void:
@@ -102,6 +112,7 @@ func flip_sprite() -> void:
 func fell_off() -> void:
 	position = start_position
 	set_position.call_deferred(start_position)
+	reduce_lives()
 
 
 func go_invincible() -> void:
@@ -134,6 +145,7 @@ func apply_hurt_jump() -> void:
 
 func apply_hit() -> void:
 	if is_invincible: return
+	reduce_lives()
 	apply_hurt_jump()
 	go_invincible()
 
