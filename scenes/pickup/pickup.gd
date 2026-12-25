@@ -2,6 +2,7 @@ extends Area2D
 
 @onready var sound: AudioStreamPlayer2D = $Sound
 @onready var anim: AnimatedSprite2D = $Anim
+
 @export var points: int = 10
 
 

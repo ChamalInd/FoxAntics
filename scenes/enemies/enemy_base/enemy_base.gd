@@ -11,9 +11,15 @@ extends CharacterBody2D
 @onready var hit_area: Area2D = $HitArea
 @onready var timer: Timer = $Timer
 
+const GROUP_NAME: String = "enemy"
+
 
 var direction: int = -1
 var hit: bool = false
+
+
+func _enter_tree() -> void:
+	add_to_group(GROUP_NAME)
 
 
 func _physics_process(delta: float) -> void:
@@ -36,6 +42,7 @@ func on_stompped() -> void:
 	hit_area.set_monitorable.call_deferred(false)
 	animated_sprite_2d.play("hit")
 	hit = true
+	SignalHub.emit_enemy_killed()
 	
 
 func flip_sprite() -> void:

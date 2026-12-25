@@ -3,8 +3,13 @@
 [ext_resource type="Script" uid="uid://bt2wolvofgsm6" path="res://scenes/game_hud/game_hud.gd" id="1_7s1mr"]
 [ext_resource type="LabelSettings" uid="uid://c8jtvv52n0yag" path="res://resources/labels/label_white_24.tres" id="2_7upun"]
 [ext_resource type="Texture2D" uid="uid://cia2lk5iwfffm" path="res://assets/items/coin.png" id="3_xdk5u"]
+[ext_resource type="LabelSettings" uid="uid://62rd5q4vo1vg" path="res://resources/labels/label_white_84.tres" id="4_05sa8"]
+[ext_resource type="LabelSettings" uid="uid://cundag43cjmha" path="res://resources/labels/label_orange_48.tres" id="5_3hirk"]
+[ext_resource type="AudioStream" uid="uid://ct51snnwewdcl" path="res://assets/sounds/you_win.ogg" id="6_7qc2a"]
+[ext_resource type="AudioStream" uid="uid://djt1lyh51id2q" path="res://assets/sounds/game_over.ogg" id="7_r5rb7"]
 
 [node name="GameHud" type="Control" unique_id=2041672940]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -44,6 +49,7 @@ theme_override_constants/separation = 24
 layout_mode = 2
 text = "L : 00"
 label_settings = ExtResource("2_7upun")
+horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/MarginContainer/HBoxContainer" unique_id=135482125]
 layout_mode = 2
@@ -61,8 +67,58 @@ stretch_mode = 4
 layout_mode = 2
 text = "00 / 00"
 label_settings = ExtResource("2_7upun")
+horizontal_alignment = 1
 
 [node name="ScoreLabel" type="Label" parent="ColorRect/MarginContainer/HBoxContainer" unique_id=75386725]
 layout_mode = 2
 text = "0000"
 label_settings = ExtResource("2_7upun")
+horizontal_alignment = 1
+
+[node name="GameOverRect" type="ColorRect" parent="." unique_id=360881273]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.2784314, 0, 0.6156863, 0.5803922)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameOverRect" unique_id=2102010792]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CompleteLabel" type="Label" parent="GameOverRect/VBoxContainer" unique_id=809140582]
+layout_mode = 2
+text = "Level Completed!"
+label_settings = ExtResource("4_05sa8")
+horizontal_alignment = 1
+
+[node name="ResultsLabel" type="Label" parent="GameOverRect/VBoxContainer" unique_id=1959069068]
+layout_mode = 2
+text = "Level Completed!"
+label_settings = ExtResource("5_3hirk")
+horizontal_alignment = 1
+
+[node name="WinSound" type="AudioStreamPlayer2D" parent="." unique_id=1213571981]
+stream = ExtResource("6_7qc2a")
+
+[node name="LoseSound" type="AudioStreamPlayer2D" parent="." unique_id=88863383]
+stream = ExtResource("7_r5rb7")
+
+[node name="Timer" type="Timer" parent="." unique_id=2535376]
+wait_time = 1.5
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
