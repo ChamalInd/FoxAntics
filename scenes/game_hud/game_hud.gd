@@ -1,10 +1,25 @@
 extends Control
 
 @onready var level_label: Label = $ColorRect/MarginContainer/HBoxContainer/LevelLabel
+@onready var coin_label: Label = $ColorRect/MarginContainer/HBoxContainer/HBoxContainer/CoinLabel
 
+var total_coins: int = 0
+var coins_collected: int = 0
 
 func _ready() -> void:
 	level_label.text = "LV : %02d" % (GameManager.current_level + 1)
+	total_coins = get_tree().get_node_count_in_group(Coin.GROUP_NAME)
+	SignalHub.coin_collected.connect(on_coin_collected)
+	refresh_labels()
+	
+
+func refresh_labels() -> void:
+	coin_label.text = "%02d / %02d" % [ coins_collected, total_coins ]
+
+
+func on_coin_collected() -> void:
+	coins_collected += 1
+	refresh_labels()
 	
 
 func _unhandled_input(event: InputEvent) -> void:
