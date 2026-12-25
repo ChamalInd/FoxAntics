@@ -9,6 +9,7 @@ extends CharacterBody2D
 @onready var wall_ray: RayCast2D = $WallRay
 @onready var floor_ray: RayCast2D = $FloorRay
 @onready var hit_area: Area2D = $HitArea
+@onready var angry_timer: Timer = $Timer
 
 
 var direction: int = -1
@@ -54,3 +55,7 @@ func do_walk() -> void:
 func _on_animation_finished() -> void:
 	if animated_sprite_2d.animation == "hit":
 		queue_free()
+
+
+func _on_timer_timeout() -> void:
+	pass

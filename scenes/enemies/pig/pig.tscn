@@ -13,6 +13,8 @@ radius = 7.0
 
 [node name="Pig" unique_id=2130786702 instance=ExtResource("1_u2y27")]
 script = ExtResource("2_87ktc")
+angry_speed = 60.0
+angry_duration = 2.0
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=1239324984]
 scale = Vector2(0.7, 0.7)
@@ -25,7 +27,7 @@ position = Vector2(0, 1)
 shape = SubResource("CapsuleShape2D_p2h7h")
 
 [node name="SightRay" type="RayCast2D" parent="." index="4" unique_id=2036125413]
-target_position = Vector2(-150, 0)
+target_position = Vector2(-140, 0)
 collision_mask = 2
 
 [node name="StompBox" parent="." index="5" unique_id=2077990518]
@@ -36,3 +38,6 @@ position = Vector2(0, -2)
 
 [node name="CollisionShape2D" parent="HitArea" index="0" unique_id=2131280516]
 shape = SubResource("CircleShape2D_48c0a")
+
+[node name="Timer" parent="." index="7" unique_id=1350992062]
+one_shot = true

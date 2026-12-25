@@ -13,6 +13,8 @@ extends CharacterBody2D
 @export var camera_right: int = 10000000
 @export var camera_bottom: int = 10000000
 
+const GROUP_NAME: String = "player"
+
 const GRAVITY: float = 690.0
 const RUN_SPEED: float = 100.0
 const MAX_FALL_SPEED: float = 300.0
@@ -47,6 +49,10 @@ var damage_areas: Array[Area2D]
 func _ready() -> void:
 	start_position = position
 	set_camera_limits()
+	
+	
+func _enter_tree() -> void:
+	add_to_group(GROUP_NAME)
 	
 
 func set_camera_limits() -> void:
