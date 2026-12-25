@@ -6,6 +6,10 @@ func _ready() -> void:
 
 
 func instentiate_scene(position: Vector2, scene: PackedScene) -> void:
+	if !scene: return
+	
 	var new_scene = scene.instantiate()
-	new_scene.position = position
-	add_child(new_scene)
+	
+	if new_scene is Node2D:
+		new_scene.global_position = position
+	add_child.call_deferred(new_scene)

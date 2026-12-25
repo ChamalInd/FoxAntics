@@ -5,7 +5,7 @@
 [ext_resource type="TileSet" uid="uid://bee0cvasf3ukf" path="res://resources/tiles.tres" id="2_u6jkd"]
 [ext_resource type="PackedScene" uid="uid://c4hfer4hxk4j" path="res://scenes/player/player.tscn" id="3_3tlib"]
 [ext_resource type="PackedScene" uid="uid://byd46tn2ky7un" path="res://scenes/kill_zone/kill_zone.tscn" id="4_ncu3c"]
-[ext_resource type="PackedScene" uid="uid://dfa36rd8cl1ye" path="res://scenes/enemies/chicken/chicken.tscn" id="5_kr674"]
+[ext_resource type="PackedScene" uid="uid://b6roef2kq5qc4" path="res://scenes/enemies/snail/snail.tscn" id="5_kr674"]
 [ext_resource type="PackedScene" uid="uid://b2q03a1a1gaam" path="res://scenes/object_maker/object_maker.tscn" id="7_p2h7h"]
 
 [node name="LevelBase" type="Node" unique_id=496963480]
@@ -27,10 +27,16 @@ position = Vector2(349, 380)
 
 [node name="Enemies" type="Node" parent="." unique_id=2120142798]
 
-[node name="Chicken" parent="Enemies" unique_id=2130786702 instance=ExtResource("5_kr674")]
-position = Vector2(268, 269)
+[node name="Snail" parent="Enemies" unique_id=2130786702 instance=ExtResource("5_kr674")]
+position = Vector2(268, 267)
 
-[node name="Chicken2" parent="Enemies" unique_id=270299912 instance=ExtResource("5_kr674")]
-position = Vector2(487, 322)
+[node name="Snail2" parent="Enemies" unique_id=741866168 instance=ExtResource("5_kr674")]
+position = Vector2(406, 271)
+
+[node name="Snail3" parent="Enemies" unique_id=1843853202 instance=ExtResource("5_kr674")]
+position = Vector2(210, 320)
+
+[node name="Snail4" parent="Enemies" unique_id=820154604 instance=ExtResource("5_kr674")]
+position = Vector2(471, 322)
 
 [node name="ObjectMaker" parent="." unique_id=609717968 instance=ExtResource("7_p2h7h")]

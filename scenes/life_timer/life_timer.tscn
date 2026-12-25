@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dqesqben2kr65"]
+
+[ext_resource type="Script" uid="uid://b7g4whhyx4nd4" path="res://scenes/life_timer/life_timer.gd" id="1_g3htm"]
+
+[node name="LifeTimer" type="Node" unique_id=1392661040]
+script = ExtResource("1_g3htm")
+
+[node name="Timer" type="Timer" parent="." unique_id=1135246195]
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

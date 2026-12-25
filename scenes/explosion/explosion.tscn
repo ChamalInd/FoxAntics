@@ -100,7 +100,7 @@ animations = [{
 script = ExtResource("1_wikc1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=522800753]
-scale = Vector2(0.32, 0.32)
+scale = Vector2(0.38, 0.38)
 sprite_frames = SubResource("SpriteFrames_l63t1")
 autoplay = "default"
 frame = 11
