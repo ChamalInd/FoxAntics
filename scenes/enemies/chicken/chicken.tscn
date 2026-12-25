@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dfa36rd8cl1ye"]
+
+[ext_resource type="PackedScene" uid="uid://c6ve4bw5a5dyg" path="res://scenes/enemies/enemy_base/enemy_base.tscn" id="1_vurge"]
+[ext_resource type="SpriteFrames" uid="uid://cy4jnctdi033i" path="res://resources/chicken_frames.tres" id="2_bt84b"]
+[ext_resource type="Script" uid="uid://0xqro66ehutv" path="res://scenes/enemies/chicken/chicken.gd" id="2_gaxnw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_amik4"]
+radius = 6.0
+height = 12.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jfnro"]
+radius = 6.0
+
+[node name="Chicken" unique_id=2130786702 instance=ExtResource("1_vurge")]
+script = ExtResource("2_gaxnw")
+jump_force = -250.0
+walk_duration = 1.5
+speed = 40.0
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=1239324984]
+position = Vector2(0, -2)
+scale = Vector2(0.65, 0.65)
+sprite_frames = ExtResource("2_bt84b")
+animation = &"walk"
+autoplay = "walk"
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2011343967]
+position = Vector2(0, 4)
+shape = SubResource("CapsuleShape2D_amik4")
+
+[node name="StompBox" parent="." index="4" unique_id=2077990518]
+position = Vector2(0, -7)
+
+[node name="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1926321278) index="0" unique_id=2131280516]
+shape = SubResource("CircleShape2D_jfnro")
+
+[node name="Timer" parent="." index="6" unique_id=1350992062]
+one_shot = true

@@ -9,7 +9,7 @@ extends CharacterBody2D
 @onready var wall_ray: RayCast2D = $WallRay
 @onready var floor_ray: RayCast2D = $FloorRay
 @onready var hit_area: Area2D = $HitArea
-@onready var angry_timer: Timer = $Timer
+@onready var timer: Timer = $Timer
 
 
 var direction: int = -1

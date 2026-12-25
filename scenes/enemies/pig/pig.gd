@@ -59,7 +59,7 @@ func change_state(new_state: PigState) -> void:
 			animated_sprite_2d.play("walk")
 		PigState.ANGRY:
 			animated_sprite_2d.play("angry")
-			angry_timer.start(angry_duration * randf_range(0.7, 1.2))
+			timer.start(angry_duration * randf_range(0.7, 1.2))
 		
 func _on_timer_timeout() -> void:
 	if pig_state == PigState.ANGRY:
