@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://58605cmtn1c1"]
+
+[ext_resource type="PackedScene" uid="uid://csqpi0rf07g3b" path="res://scenes/scrolling_bg/scrolling_bg.tscn" id="1_efq63"]
+[ext_resource type="Texture2D" uid="uid://b0r605nruxpks" path="res://assets/background/Cartoon_Forest_BG_02/Layers/Sky.png" id="2_3qqyl"]
+[ext_resource type="Texture2D" uid="uid://cwxntno2dghxy" path="res://assets/background/Cartoon_Forest_BG_02/Layers/BG_Decor.png" id="3_yd1xs"]
+[ext_resource type="Texture2D" uid="uid://bwrap07jyd8rq" path="res://assets/background/Cartoon_Forest_BG_02/Layers/Middle_Decor.png" id="4_qkjrd"]
+[ext_resource type="Texture2D" uid="uid://ce62mlytodtdg" path="res://assets/background/Cartoon_Forest_BG_02/Layers/Foreground.png" id="5_d517k"]
+[ext_resource type="Texture2D" uid="uid://gos3bmgqhm7p" path="res://assets/background/Cartoon_Forest_BG_02/Layers/Ground.png" id="6_blr7g"]
+
+[node name="Level2BG" unique_id=721826365 instance=ExtResource("1_efq63")]
+
+[node name="Sprite2D" parent="Parallax2D" parent_id_path=PackedInt32Array(1355357292) index="0" unique_id=1832935518]
+texture = ExtResource("2_3qqyl")
+
+[node name="Sprite2D" parent="Parallax2D5" parent_id_path=PackedInt32Array(447158205) index="0" unique_id=1047571383]
+texture = ExtResource("3_yd1xs")
+
+[node name="Sprite2D" parent="Parallax2D2" parent_id_path=PackedInt32Array(1339339673) index="0" unique_id=946806995]
+texture = ExtResource("4_qkjrd")
+
+[node name="Sprite2D" parent="Parallax2D3" parent_id_path=PackedInt32Array(783103828) index="0" unique_id=947880725]
+texture = ExtResource("5_d517k")
+
+[node name="Sprite2D" parent="Parallax2D4" parent_id_path=PackedInt32Array(272774344) index="0" unique_id=1831335713]
+texture = ExtResource("6_blr7g")

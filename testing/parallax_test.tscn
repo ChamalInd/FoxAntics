@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cy1ftq5244331"]
+
+[ext_resource type="Script" uid="uid://cv5g4kallj48r" path="res://testing/camera_2d.gd" id="1_rft5i"]
+[ext_resource type="Texture2D" uid="uid://cwxntno2dghxy" path="res://assets/background/Cartoon_Forest_BG_02/Layers/BG_Decor.png" id="2_06145"]
+[ext_resource type="Texture2D" uid="uid://b0r605nruxpks" path="res://assets/background/Cartoon_Forest_BG_02/Layers/Sky.png" id="2_mfa3l"]
+[ext_resource type="Texture2D" uid="uid://bwrap07jyd8rq" path="res://assets/background/Cartoon_Forest_BG_02/Layers/Middle_Decor.png" id="3_8hltu"]
+[ext_resource type="Texture2D" uid="uid://ce62mlytodtdg" path="res://assets/background/Cartoon_Forest_BG_02/Layers/Foreground.png" id="5_foptl"]
+[ext_resource type="Texture2D" uid="uid://gos3bmgqhm7p" path="res://assets/background/Cartoon_Forest_BG_02/Layers/Ground.png" id="6_ibw3w"]
+
+[node name="ParallaxTest" type="Node2D" unique_id=721826365]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1844652763]
+position = Vector2(332, 323)
+zoom = Vector2(2.3, 2.3)
+limit_top = 0
+limit_bottom = 1080
+script = ExtResource("1_rft5i")
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1355357292]
+scale = Vector2(0.6, 0.6)
+scroll_scale = Vector2(0, 0)
+repeat_size = Vector2(1920, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1832935518]
+texture = ExtResource("2_mfa3l")
+centered = false
+
+[node name="Parallax2D5" type="Parallax2D" parent="." unique_id=447158205]
+scale = Vector2(0.6, 0.6)
+scroll_scale = Vector2(0.3, 1)
+repeat_size = Vector2(1920, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D5" unique_id=1047571383]
+texture = ExtResource("2_06145")
+centered = false
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=1339339673]
+scale = Vector2(0.6, 0.6)
+scroll_scale = Vector2(0.6, 1)
+repeat_size = Vector2(1920, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=946806995]
+texture = ExtResource("3_8hltu")
+centered = false
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=783103828]
+scale = Vector2(0.6, 0.6)
+scroll_scale = Vector2(0.9, 1)
+repeat_size = Vector2(1920, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=947880725]
+texture = ExtResource("5_foptl")
+centered = false
+
+[node name="Parallax2D4" type="Parallax2D" parent="." unique_id=272774344]
+scale = Vector2(0.6, 0.6)
+scroll_scale = Vector2(1.1, 1)
+repeat_size = Vector2(1920, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=1831335713]
+texture = ExtResource("6_ibw3w")
+centered = false
