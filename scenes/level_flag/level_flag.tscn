@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://c7h0rlews5mes"]
+
+[ext_resource type="Texture2D" uid="uid://tksdv5eeecnx" path="res://assets/items/Checkpoint (Flag Idle)(64x64).png" id="1_3ymyt"]
+[ext_resource type="Script" uid="uid://bmnab2mfgaxjd" path="res://scenes/level_flag/level_flag.gd" id="1_ws1ox"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rnf6"]
+atlas = ExtResource("1_3ymyt")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u4mm2"]
+atlas = ExtResource("1_3ymyt")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ijpd"]
+atlas = ExtResource("1_3ymyt")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vpm7f"]
+atlas = ExtResource("1_3ymyt")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6k3i"]
+atlas = ExtResource("1_3ymyt")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8h7yw"]
+atlas = ExtResource("1_3ymyt")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ye7no"]
+atlas = ExtResource("1_3ymyt")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hc18t"]
+atlas = ExtResource("1_3ymyt")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_okbro"]
+atlas = ExtResource("1_3ymyt")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g5lwc"]
+atlas = ExtResource("1_3ymyt")
+region = Rect2(576, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7ddmv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rnf6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u4mm2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ijpd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vpm7f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s6k3i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8h7yw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ye7no")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hc18t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_okbro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g5lwc")
+}],
+"loop": 1,
+"name": &"Default",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p2dsj"]
+radius = 12.0
+height = 40.0
+
+[node name="LevelFlag" type="Area2D" unique_id=1136937145]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_ws1ox")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1924753577]
+position = Vector2(8, -32)
+sprite_frames = SubResource("SpriteFrames_7ddmv")
+animation = &"Default"
+autoplay = "Default"
+frame_progress = 0.47806564
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1774455204]
+position = Vector2(10, -23)
+shape = SubResource("CapsuleShape2D_p2dsj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

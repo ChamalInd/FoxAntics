@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c6ve4bw5a5dyg" path="res://scenes/enemies/enemy_base/enemy_base.tscn" id="1_346y7"]
 [ext_resource type="Script" uid="uid://dwe5ngar8empy" path="res://scenes/enemies/snail/snail.gd" id="1_rsb54"]
-[ext_resource type="SpriteFrames" uid="uid://cq8clahgb6xca" path="res://resources/snail_frames.tres" id="2_urb42"]
+[ext_resource type="SpriteFrames" uid="uid://cq8clahgb6xca" path="res://resources/sprite_frames/snail_frames.tres" id="2_urb42"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rsb54"]
 radius = 6.0

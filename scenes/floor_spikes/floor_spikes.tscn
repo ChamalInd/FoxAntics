@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bm5ve4b7ipf7c"]
+
+[ext_resource type="Texture2D" uid="uid://c74cxgknsuwd4" path="res://assets/items/floor_spikes.png" id="1_yxuw2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2h361"]
+size = Vector2(12, 6)
+
+[node name="FloorSpikes" type="Area2D" unique_id=976340790]
+collision_layer = 8
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1160844594]
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("1_yxuw2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1349433319]
+position = Vector2(0, -3)
+shape = SubResource("RectangleShape2D_2h361")

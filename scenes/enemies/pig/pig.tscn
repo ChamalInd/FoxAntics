@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c6ve4bw5a5dyg" path="res://scenes/enemies/enemy_base/enemy_base.tscn" id="1_u2y27"]
 [ext_resource type="Script" uid="uid://8sr86by1cftb" path="res://scenes/enemies/pig/pig.gd" id="2_87ktc"]
-[ext_resource type="SpriteFrames" uid="uid://1ioas71hu4w2" path="res://resources/pig_frames.tres" id="3_82xxa"]
+[ext_resource type="SpriteFrames" uid="uid://1ioas71hu4w2" path="res://resources/sprite_frames/pig_frames.tres" id="3_82xxa"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_p2h7h"]
 radius = 8.0

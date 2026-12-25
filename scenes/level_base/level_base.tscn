@@ -1,29 +1,31 @@
-[gd_scene format=4 uid="uid://brveionrv2dh1"]
+[gd_scene format=3 uid="uid://brveionrv2dh1"]
 
 [ext_resource type="PackedScene" uid="uid://bdyxgbhgd36hc" path="res://scenes/game_hud/game_hud.tscn" id="1_myc1q"]
 [ext_resource type="Script" uid="uid://226q4bg32rd2" path="res://scenes/level_base/level_base.gd" id="1_tn631"]
-[ext_resource type="TileSet" uid="uid://bee0cvasf3ukf" path="res://resources/tiles.tres" id="2_u6jkd"]
+[ext_resource type="TileSet" uid="uid://bee0cvasf3ukf" path="res://resources/tiles/tiles.tres" id="2_u6jkd"]
 [ext_resource type="PackedScene" uid="uid://c4hfer4hxk4j" path="res://scenes/player/player.tscn" id="3_3tlib"]
 [ext_resource type="PackedScene" uid="uid://byd46tn2ky7un" path="res://scenes/kill_zone/kill_zone.tscn" id="4_ncu3c"]
+[ext_resource type="PackedScene" uid="uid://c7h0rlews5mes" path="res://scenes/level_flag/level_flag.tscn" id="7_48c0a"]
 [ext_resource type="PackedScene" uid="uid://b2q03a1a1gaam" path="res://scenes/object_maker/object_maker.tscn" id="7_p2h7h"]
 
 [node name="LevelBase" type="Node" unique_id=496963480]
 script = ExtResource("1_tn631")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1035989966]
-visible = false
 
 [node name="GameHud" parent="CanvasLayer" unique_id=2041672940 instance=ExtResource("1_myc1q")]
 
 [node name="TileMap" type="TileMapLayer" parent="." unique_id=460249352]
-tile_map_data = PackedByteArray("AAAQABYAAAACAAAAAAARABYAAAACAAAAAAASABYAAAACAAAAAAATABYAAAACAAAAAAAUABYAAAADAAAAAAAZABgAAAABAAAAAAAaABgAAAACAAAAAAAbABgAAAACAAAAAAAcABgAAAACAAAAAAAdABgAAAACAAAAAAAeABgAAAADAAcAAAAeABYAAAADAAEAAAAeABcAAAADAAYAAAAYABMAAAACAAAAAAAZABMAAAACAAAAAAAaABMAAAACAAAAAAAbABMAAAACAAAAAAAcABMAAAACAAAAAAAdABMAAAADAAcAAAAVABMAAAACAAAAAAAUABMAAAACAAAAAAATABMAAAACAAAAAAASABMAAAACAAAAAAAPABYAAAACAAAAAAAdABIAAAADAAYAAAAdABEAAAADAAEAAAASABAAAAADAAAAAAAMABAAAAABAAAAAAANABAAAAACAAAAAAAOABAAAAACAAAAAAAPABAAAAACAAAAAAAQABAAAAACAAAAAAARABAAAAACAAAAAAAVABAAAAABAAAAAAAWABAAAAACAAAAAAAXABAAAAACAAAAAAAYABAAAAADAAAAAAAWABMAAAACAAAAAAAXABMAAAACAAAAAAAQABMAAAABAAAAAAARABMAAAACAAAAAAAOABYAAAACAAAAAAANABYAAAACAAAAAAAMABYAAAABAAAAAAANABMAAAADAAAAAAAMABMAAAACAAAAAAALABMAAAACAAAAAAAKABMAAAABAAAAAAAgABAAAAABAAAAAAAhABAAAAACAAAAAAAiABAAAAACAAAAAAAjABAAAAACAAAAAAAkABAAAAACAAAAAAAlABAAAAACAAAAAAAmABAAAAACAAAAAAAnABAAAAADAAAAAAAgABQAAAACAAAAAAAhABQAAAACAAAAAAAiABQAAAACAAAAAAAjABQAAAACAAAAAAAkABQAAAACAAAAAAAlABQAAAADAAAAAAAfABQAAAABAAAAAAAlABIAAAABAAAAAAAmABIAAAACAAAAAAAnABIAAAACAAAAAAAoABIAAAACAAAAAAApABIAAAACAAAAAAAqABIAAAADAAAAAAA=")
 tile_set = ExtResource("2_u6jkd")
 
 [node name="KillZone" parent="." unique_id=2080114528 instance=ExtResource("4_ncu3c")]
 position = Vector2(0, 703)
 
 [node name="Player" parent="." unique_id=260903218 instance=ExtResource("3_3tlib")]
-position = Vector2(309, 264)
+position = Vector2(10, 367)
+
+[node name="LevelFlag" parent="." unique_id=1136937145 instance=ExtResource("7_48c0a")]
+position = Vector2(4, 331)
 
 [node name="Enemies" type="Node" parent="." unique_id=2120142798]
 
@@ -32,3 +34,9 @@ position = Vector2(309, 264)
 [node name="ObjectMaker" parent="." unique_id=609717968 instance=ExtResource("7_p2h7h")]
 
 [node name="Paths" type="Node" parent="." unique_id=774322273]
+
+[node name="Coins" type="Node" parent="." unique_id=1628460086]
+
+[node name="Dangers" type="Node" parent="." unique_id=1075559530]
+
+[node name="MovingPlatforms" type="Node" parent="." unique_id=1087030315]

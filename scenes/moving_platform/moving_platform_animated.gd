@@ -19,6 +19,7 @@ func _ready() -> void:
 
 
 func start_tween() -> void:
+	if !is_node_ready(): return
 	if tween: tween.kill()
 	
 	tween = create_tween()

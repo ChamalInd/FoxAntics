@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bdyxgbhgd36hc"]
 
 [ext_resource type="Script" uid="uid://bt2wolvofgsm6" path="res://scenes/game_hud/game_hud.gd" id="1_7s1mr"]
+[ext_resource type="LabelSettings" uid="uid://c8jtvv52n0yag" path="res://resources/labels/label_white_24.tres" id="2_7upun"]
 
 [node name="GameHud" type="Control" unique_id=2041672940]
 layout_mode = 3
@@ -12,9 +13,32 @@ grow_vertical = 2
 script = ExtResource("1_7s1mr")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=713140303]
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
+offset_bottom = 60.0
 grow_horizontal = 2
-color = Color(0.2983322, 0.0795014, 0.88733774, 1)
+color = Color(0.29803923, 0.078431375, 0.8862745, 0.23529412)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect" unique_id=752721191]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/MarginContainer" unique_id=840753494]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="LevelLabel" type="Label" parent="ColorRect/MarginContainer/HBoxContainer" unique_id=570893879]
+layout_mode = 2
+text = "L : 00"
+label_settings = ExtResource("2_7upun")

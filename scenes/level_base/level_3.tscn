@@ -1,0 +1,32 @@
+[gd_scene format=4 uid="uid://5m7gm7m052gh"]
+
+[ext_resource type="PackedScene" uid="uid://brveionrv2dh1" path="res://scenes/level_base/level_base.tscn" id="1_s4lg4"]
+[ext_resource type="PackedScene" uid="uid://dfa36rd8cl1ye" path="res://scenes/enemies/chicken/chicken.tscn" id="2_rnylb"]
+[ext_resource type="PackedScene" uid="uid://bog3svh3ivhb5" path="res://scenes/enemies/plant/plant.tscn" id="3_jpajb"]
+[ext_resource type="PackedScene" uid="uid://dqi8vrujwq436" path="res://scenes/coins/coin.tscn" id="4_vtugu"]
+
+[node name="Level3" unique_id=496963480 instance=ExtResource("1_s4lg4")]
+
+[node name="TileMap" parent="." index="1" unique_id=460249352]
+tile_map_data = PackedByteArray("AAAQABQAAAADAAAAAAAPABQAAAACAAAAAAAOABQAAAACAAAAAAANABQAAAACAAAAAAAMABQAAAACAAAAAAALABQAAAACAAAAAAAKABQAAAACAAAAAAAJABQAAAACAAAAAAAIABQAAAABAAAAAAAYABEAAAADAAAAAAAXABEAAAACAAAAAAAWABEAAAACAAAAAAAVABEAAAACAAAAAAAUABEAAAACAAEAAAATABEAAAABAAEAAAAQAA4AAAACAAAAAAAPAA4AAAACAAAAAAAOAA4AAAACAAAAAAANAA4AAAACAAAAAAAMAA4AAAACAAAAAAALAA4AAAACAAAAAAAKAA4AAAACAAAAAAAJAA4AAAABAAAAAAAYAAoAAAADAAAAAAAXAAoAAAACAAAAAAARAA4AAAADAAAAAAAWAAoAAAACAAAAAAAVAAoAAAACAAAAAAAUAAoAAAACAAAAAAATAAoAAAABAAAAAAAOAAsAAAADAAAAAAANAAsAAAACAAAAAAAMAAsAAAACAAAAAAALAAsAAAACAAAAAAAKAAsAAAABAAAAAAAUABIAAAADAAcAAAATABIAAAACAAcAAAASABIAAAACAAcAAAARABIAAAABAAcAAAA=")
+
+[node name="Player" parent="." index="3" unique_id=260903218]
+position = Vector2(166, 331)
+
+[node name="LevelFlag" parent="." index="4" unique_id=1136937145]
+position = Vector2(207, 199)
+
+[node name="Chicken" parent="Enemies" parent_id_path=PackedInt32Array(2120142798) index="0" unique_id=2130786702 instance=ExtResource("2_rnylb")]
+position = Vector2(293, 231)
+
+[node name="Plant" parent="Enemies" parent_id_path=PackedInt32Array(2120142798) index="1" unique_id=2085884917 instance=ExtResource("3_jpajb")]
+position = Vector2(440, 168)
+
+[node name="Coin" parent="Coins" parent_id_path=PackedInt32Array(1628460086) index="0" unique_id=1978373547 instance=ExtResource("4_vtugu")]
+position = Vector2(366, 291)
+
+[node name="Coin2" parent="Coins" parent_id_path=PackedInt32Array(1628460086) index="1" unique_id=1856294078 instance=ExtResource("4_vtugu")]
+position = Vector2(396, 291)
+
+[node name="Coin3" parent="Coins" parent_id_path=PackedInt32Array(1628460086) index="2" unique_id=811307668 instance=ExtResource("4_vtugu")]
+position = Vector2(426, 291)

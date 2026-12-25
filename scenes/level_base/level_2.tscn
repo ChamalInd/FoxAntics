@@ -1,0 +1,25 @@
+[gd_scene format=4 uid="uid://dme3hjjcxgpk5"]
+
+[ext_resource type="PackedScene" uid="uid://brveionrv2dh1" path="res://scenes/level_base/level_base.tscn" id="1_bw73u"]
+[ext_resource type="PackedScene" uid="uid://cpr8ca4en8qy6" path="res://scenes/enemies/pig/pig.tscn" id="2_nfl3v"]
+[ext_resource type="PackedScene" uid="uid://dqi8vrujwq436" path="res://scenes/coins/coin.tscn" id="3_lmetc"]
+
+[node name="Level2" unique_id=496963480 instance=ExtResource("1_bw73u")]
+
+[node name="TileMap" parent="." index="1" unique_id=460249352]
+tile_map_data = PackedByteArray("AAAKABQAAAADAAAAAAAJABQAAAACAAAAAAAIABQAAAACAAAAAAAHABQAAAACAAAAAAAGABQAAAACAAAAAAAFABQAAAABAAAAAAAQABIAAAADAAAAAAAPABIAAAACAAAAAAAOABIAAAACAAAAAAANABIAAAACAAAAAAAMABIAAAABAAAAAAAZAA8AAAADAAEAAAAYAA8AAAACAAEAAAAXAA8AAAACAAEAAAAWAA8AAAABAAEAAAAVABAAAAACAAAAAAAUABAAAAACAAAAAAATABAAAAACAAAAAAASABAAAAABAAAAAAAZABAAAAADAAcAAAAYABAAAAACAAcAAAAXABAAAAACAAcAAAAWABAAAAACAAcAAAA=")
+
+[node name="Player" parent="." index="3" unique_id=260903218]
+position = Vector2(136, 326)
+
+[node name="LevelFlag" parent="." index="4" unique_id=1136937145]
+position = Vector2(451, 270)
+
+[node name="Pig" parent="Enemies" parent_id_path=PackedInt32Array(2120142798) index="0" unique_id=2130786702 instance=ExtResource("2_nfl3v")]
+position = Vector2(362, 268)
+
+[node name="Coin" parent="Coins" parent_id_path=PackedInt32Array(1628460086) index="0" unique_id=1978373547 instance=ExtResource("3_lmetc")]
+position = Vector2(233, 313)
+
+[node name="Coin2" parent="Coins" parent_id_path=PackedInt32Array(1628460086) index="1" unique_id=2144669586 instance=ExtResource("3_lmetc")]
+position = Vector2(268, 313)

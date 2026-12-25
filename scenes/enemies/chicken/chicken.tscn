@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dfa36rd8cl1ye"]
 
 [ext_resource type="PackedScene" uid="uid://c6ve4bw5a5dyg" path="res://scenes/enemies/enemy_base/enemy_base.tscn" id="1_vurge"]
-[ext_resource type="SpriteFrames" uid="uid://cy4jnctdi033i" path="res://resources/chicken_frames.tres" id="2_bt84b"]
+[ext_resource type="SpriteFrames" uid="uid://cy4jnctdi033i" path="res://resources/sprite_frames/chicken_frames.tres" id="2_bt84b"]
 [ext_resource type="Script" uid="uid://0xqro66ehutv" path="res://scenes/enemies/chicken/chicken.gd" id="2_gaxnw"]
 
 [sub_resource type="Curve" id="Curve_gaxnw"]
