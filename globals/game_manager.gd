@@ -22,6 +22,7 @@ func load_next_level() -> void:
 	
 func load_main() -> void:
 	level_index = -1
+	ScoreManager.commit_run()
 	get_tree().change_scene_to_packed(MAIN)
 
 

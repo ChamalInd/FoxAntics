@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://dt770cfrlgya6"]
+
+[ext_resource type="FontFile" uid="uid://dneel5ip6l2i4" path="res://assets/font/TitanOne-Regular.ttf" id="1_1dn1a"]
+
+[resource]
+font = ExtResource("1_1dn1a")
+font_size = 24
+font_color = Color(0.7019608, 0.20784314, 0.8901961, 1)
+outline_size = 6
