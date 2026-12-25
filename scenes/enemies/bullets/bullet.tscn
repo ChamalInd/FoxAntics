@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://eoymno2d44gt"]
+
+[ext_resource type="Texture2D" uid="uid://07oc1prt2gdv" path="res://assets/images/enemies/plant/Bullet.png" id="1_5ckbc"]
+[ext_resource type="Script" uid="uid://biuf4kc1as5gb" path="res://scenes/enemies/bullets/bullet.gd" id="1_xbank"]
+[ext_resource type="PackedScene" uid="uid://dqesqben2kr65" path="res://scenes/life_timer/life_timer.tscn" id="3_ksm75"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0jomh"]
+radius = 3.1622777
+
+[node name="Bullet" type="Area2D" unique_id=96898384]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("1_xbank")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=741066188]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_5ckbc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=160410392]
+shape = SubResource("CircleShape2D_0jomh")
+
+[node name="LifeTimer" parent="." unique_id=1392661040 instance=ExtResource("3_ksm75")]
+life_time = 6.0
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
