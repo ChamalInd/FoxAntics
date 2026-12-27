@@ -43,6 +43,7 @@ animations = [{
 size = Vector2(27, 27)
 
 [node name="EvilHead" type="PathFollow2D" unique_id=107187768]
+z_index = 31
 rotates = false
 script = ExtResource("1_vjxvv")
 

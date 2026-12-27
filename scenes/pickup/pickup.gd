@@ -18,6 +18,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is not Player: return
 	sound.play()
 	SignalHub.emit_scored(points)
+	SignalHub.emit_spawn_score_effect(global_position, points)
 	hide()
 
 

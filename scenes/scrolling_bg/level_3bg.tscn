@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cm072fc0dpunu" path="res://assets/background/Cartoon_Forest_BG_04/Layers/Ground.png" id="6_d2o2p"]
 
 [node name="Level3BG" unique_id=721826365 instance=ExtResource("1_jd2k1")]
+z_index = -20
 
 [node name="Sprite2D" parent="Parallax2D" parent_id_path=PackedInt32Array(1355357292) index="0" unique_id=1832935518]
 texture = ExtResource("2_d5ue4")

@@ -3,13 +3,16 @@ extends Node
 signal score_changed
 
 const SCORE_PATH: String = "user://foxyantics.res"
+const LEVEL_BONUS: int = 60
 
 var current_run_score: int = 0
 var high_scores: HighScores
+var levels_completed: int = 0
 
 func _ready() -> void:
 	load_scores()
 	SignalHub.scored.connect(on_scored)
+	SignalHub.level_completed.connect(on_level_completed)
 	
 
 func on_scored(points: int) -> void:
@@ -17,8 +20,14 @@ func on_scored(points: int) -> void:
 	score_changed.emit()
 
 
+func on_level_completed() -> void:
+	levels_completed += 1
+	on_scored(LEVEL_BONUS * levels_completed)
+
+
 func reset_score() -> void:
 	current_run_score = 0
+	levels_completed = 0
 
 
 func commit_run() -> void:

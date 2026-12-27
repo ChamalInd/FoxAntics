@@ -43,7 +43,9 @@ animations = [{
 size = Vector2(30, 5)
 
 [node name="MovingPlatform" type="PathFollow2D" unique_id=875129501]
+z_index = 60
 rotates = false
+loop = false
 script = ExtResource("1_evb6x")
 ping_pong = true
 

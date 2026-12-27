@@ -40,4 +40,5 @@ scroll_scale = Vector2(1.1, 1)
 repeat_size = Vector2(1920, 0)
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=1831335713]
+z_index = -20
 centered = false

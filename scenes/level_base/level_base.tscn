@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://byd46tn2ky7un" path="res://scenes/kill_zone/kill_zone.tscn" id="4_ncu3c"]
 [ext_resource type="PackedScene" uid="uid://c7h0rlews5mes" path="res://scenes/level_flag/level_flag.tscn" id="7_48c0a"]
 [ext_resource type="PackedScene" uid="uid://b2q03a1a1gaam" path="res://scenes/object_maker/object_maker.tscn" id="7_p2h7h"]
+[ext_resource type="AudioStream" uid="uid://ch3sva1mxgoc6" path="res://assets/sounds/Farm Frolics.ogg" id="8_48c0a"]
 
 [node name="LevelBase" type="Node" unique_id=496963480]
 script = ExtResource("1_tn631")
@@ -16,6 +17,10 @@ script = ExtResource("1_tn631")
 [node name="GameHud" parent="CanvasLayer" unique_id=2041672940 instance=ExtResource("1_myc1q")]
 
 [node name="TileMap" type="TileMapLayer" parent="." unique_id=460249352]
+z_index = 50
+tile_set = ExtResource("2_u6jkd")
+
+[node name="BackgroundTiles" type="TileMapLayer" parent="." unique_id=225526270]
 tile_set = ExtResource("2_u6jkd")
 
 [node name="KillZone" parent="." unique_id=2080114528 instance=ExtResource("4_ncu3c")]
@@ -29,8 +34,6 @@ position = Vector2(4, 331)
 
 [node name="Enemies" type="Node" parent="." unique_id=2120142798]
 
-[node name="Plants" type="Node" parent="." unique_id=47415171]
-
 [node name="ObjectMaker" parent="." unique_id=609717968 instance=ExtResource("7_p2h7h")]
 
 [node name="Paths" type="Node" parent="." unique_id=774322273]
@@ -40,3 +43,7 @@ position = Vector2(4, 331)
 [node name="Dangers" type="Node" parent="." unique_id=1075559530]
 
 [node name="MovingPlatforms" type="Node" parent="." unique_id=1087030315]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1130577398]
+stream = ExtResource("8_48c0a")
+autoplay = true

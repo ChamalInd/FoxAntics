@@ -15,6 +15,7 @@ animations = [{
 
 [node name="EnemyBase" type="CharacterBody2D" unique_id=2130786702]
 light_mask = 0
+z_index = 30
 collision_layer = 64
 script = ExtResource("1_2fyc8")
 

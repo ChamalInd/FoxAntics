@@ -43,9 +43,11 @@ animations = [{
 size = Vector2(30, 5)
 
 [node name="MovingPlatformAnimated" type="Node2D" unique_id=868170729]
+z_index = 60
 script = ExtResource("1_fy0dc")
 
 [node name="AnimatableBody2D" type="AnimatableBody2D" parent="." unique_id=365498720]
+position = Vector2(0, -164.19592)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AnimatableBody2D" unique_id=1016556746]
 sprite_frames = SubResource("SpriteFrames_byx87")

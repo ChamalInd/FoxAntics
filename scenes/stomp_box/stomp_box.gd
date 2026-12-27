@@ -18,6 +18,7 @@ func trigger() -> void:
 	hit = true
 	stompped.emit()
 	SignalHub.emit_scored(points)
+	SignalHub.emit_spawn_score_effect(global_position, points)
 	if pickup_scene:
 		SignalHub.emit_spawn_scene(global_position, pickup_scene)
 	if explosion_scene:

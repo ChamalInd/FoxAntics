@@ -9,7 +9,7 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x7p2l"]
 radius = 8.0
-height = 18.0
+height = 16.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_75vfm"]
 radius = 7.0
@@ -220,6 +220,7 @@ transitions = ["Air", "Ground", SubResource("AnimationNodeStateMachineTransition
 graph_offset = Vector2(-22, 24)
 
 [node name="Player" type="CharacterBody2D" unique_id=260903218]
+z_index = 40
 collision_layer = 2
 script = ExtResource("1_gmlin")
 camera_left = 34

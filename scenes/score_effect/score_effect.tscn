@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://v3x2edxynhkn"]
+
+[ext_resource type="Script" uid="uid://ds0lkcaeg4csa" path="res://scenes/score_effect/score_effect.gd" id="1_3ojgo"]
+[ext_resource type="LabelSettings" uid="uid://bvsm2ushocw7o" path="res://resources/labels/label_white_12.tres" id="2_3ojgo"]
+
+[sub_resource type="Animation" id="Animation_rypey"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-19, -11)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5jxxl"]
+resource_name = "vanish"
+length = 0.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-19, -11), Vector2(-19, -91)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3ojgo"]
+_data = {
+&"RESET": SubResource("Animation_rypey"),
+&"vanish": SubResource("Animation_5jxxl")
+}
+
+[node name="ScoreEffect" type="Node2D" unique_id=2138672056]
+script = ExtResource("1_3ojgo")
+
+[node name="Label" type="Label" parent="." unique_id=1572823166]
+offset_left = -19.0
+offset_top = -11.0
+offset_right = 21.0
+offset_bottom = 11.0
+pivot_offset = Vector2(19, 11)
+text = "00"
+label_settings = ExtResource("2_3ojgo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=919155584]
+libraries/ = SubResource("AnimationLibrary_3ojgo")
+autoplay = &"vanish"
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
