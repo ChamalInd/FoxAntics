@@ -67,8 +67,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		GameManager.load_main()
 	if event.is_action_pressed("reload"):
 		GameManager.reload_current_level()
-	if event.is_action_pressed("next"):
-		GameManager.load_next_level()	
 	if event.is_action_pressed("jump") and can_continue:
 		if did_completed:
 			GameManager.load_next_level()
