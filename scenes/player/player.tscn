@@ -224,6 +224,8 @@ z_index = 40
 collision_layer = 2
 script = ExtResource("1_gmlin")
 camera_left = 34
+camera_top = 0
+camera_right = 2990
 camera_bottom = 648
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=912358544]

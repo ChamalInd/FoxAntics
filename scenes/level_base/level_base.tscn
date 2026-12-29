@@ -18,9 +18,11 @@ script = ExtResource("1_tn631")
 
 [node name="TileMap" type="TileMapLayer" parent="." unique_id=460249352]
 z_index = 50
+position = Vector2(0, 60)
 tile_set = ExtResource("2_u6jkd")
 
 [node name="BackgroundTiles" type="TileMapLayer" parent="." unique_id=225526270]
+position = Vector2(0, 60)
 tile_set = ExtResource("2_u6jkd")
 
 [node name="KillZone" parent="." unique_id=2080114528 instance=ExtResource("4_ncu3c")]
